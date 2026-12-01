@@ -8,10 +8,11 @@ Bookmarks do not change reading progress or the Java-compatible main database.
 Clients must integrate these endpoints; local KMReader bookmarks are not automatically uploaded.
 
 - `GET /api/v1/books/{bookId}/bookmarks` returns an array sorted by chapter index, chapter fraction, then UUID. An empty array means no bookmarks.
-- `PUT /api/v1/books/{bookId}/bookmarks/{bookmarkId}` creates or replaces one bookmark and returns it with status 200. Use a client-generated UUID and retain it for retries.
+- `PUT /api/v1/books/{bookId}/bookmarks/{bookmarkId}` creates or replaces one bookmark and returns it with status 200. Use a client-generated UUID and retain it, together with the exact request body, for retries.
 - `DELETE /api/v1/books/{bookId}/bookmarks/{bookmarkId}` returns 204, including when that bookmark is already absent.
 
-PUT accepts the following JSON; GET and PUT responses add `id` and `bookId`:
+PUT accepts the following JSON; GET and PUT responses add `id`, `bookId`, and `modifiedAt`
+(a server-assigned RFC 3339 timestamp of the latest create or update):
 
 ```json
 {
@@ -37,6 +38,39 @@ Other users cannot see or delete your bookmarks, even if they use the same UUID.
 Permanent book or user deletion removes the associated bookmarks; soft deletion preserves them.
 Hash-matched moves and renames, and upgrade imports, carry bookmarks to the replacement book ID.
 An upgraded EPUB can have different chapters, so clients must handle positions that no longer resolve.
-Repeated PUTs replace the same entry, with the last accepted write winning. There is
-no change feed or deletion tombstone: clients should fetch the current list and replay
-explicit pending local changes, rather than re-uploading their entire cache after every fetch.
+Repeated PUTs replace the same entry, with the last accepted write winning. Sending an identical
+PUT payload (including `createdAt`) for an existing bookmark is treated as a retry: the server
+returns the stored entry with its original `modifiedAt` and emits no event. Deleting an absent
+bookmark likewise emits no event.
+
+## Change events over SSE
+
+`/api/v1/server/info` lists `epubBookmarks` in `features`. When a bookmark is created, updated,
+or deleted through the REST API, `/sse/v1/events` sends `EpubBookmarkAdded`,
+`EpubBookmarkChanged`, or `EpubBookmarkDeleted` only to the owning user (never to other users,
+administrators, or webhooks). The payload carries identifiers and a timestamp, not the location:
+
+```json
+{
+  "bookId": "0M8A1B2C3D4E5",
+  "bookmarkId": "550e8400-e29b-41d4-a716-446655440000",
+  "userId": "0F9G8H7J6K5L4",
+  "modifiedAt": "2026-12-01T07:50:18.123Z"
+}
+```
+
+`modifiedAt` is assigned by the server and strictly increases across updates and deletes of the
+same bookmark: when two changes land within one server clock tick, or the server clock steps
+backwards, it advances by at least 1 ms so clients can discard stale or out-of-order events.
+Re-creating a previously deleted UUID starts a new entry.
+
+Events are invalidation hints: on any `EpubBookmark*` event for a book, refetch
+`GET /api/v1/books/{bookId}/bookmarks` and reconcile the returned list, ignoring events whose
+`modifiedAt` is older than the state already applied. Permanent book deletion and book
+replacement (upgrade imports, hash-matched moves and renames) do not emit per-bookmark events;
+invalidate cached bookmarks when you receive `BookDeleted` and load them for the replacement
+book on `BookAdded`.
+
+There are no deletion tombstones. Fetch the full list on initial load and whenever
+[SSE replay](/server/enhancements/sse-recovery) cannot supply the missed events, and replay
+explicit pending local changes rather than re-uploading your entire cache after every fetch.

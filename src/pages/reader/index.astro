@@ -13,7 +13,7 @@ const githubUrl = "https://github.com/kmworks/kmreader";
 const readingFeatures = [
   {
     title: "DIVINA",
-    body: "The dedicated comic reader, on every platform: single and double page, spreads, page curl, AI upscaling, manga translation, and panel-by-panel reading on iOS.",
+    body: "The dedicated comic reader, on every platform: single and double page, spreads, cover, fade, and page curl transitions, AI upscaling, manga translation, and panel-by-panel reading on iOS.",
     icon: "ph:book-open",
   },
   {
@@ -23,7 +23,7 @@ const readingFeatures = [
   },
   {
     title: "EPUB",
-    body: "A native EPUB reader with themes, fonts, and layout controls on iOS and macOS.",
+    body: "A native EPUB reader on iOS and macOS with WebView or CoreText engines, in-book search, bookmarks, footnote previews, and themes.",
     icon: "ph:book",
   },
   {
@@ -63,7 +63,8 @@ const libraryFeatures = [
   { label: "Smart lists", icon: "ph:magic-wand" },
   { label: "Reading stats", icon: "ph:chart-line" },
   { label: "Metadata filters", icon: "ph:funnel" },
-  { label: "Saved searches", icon: "ph:magnifying-glass" },
+  { label: "Unified search", icon: "ph:magnifying-glass" },
+  { label: "Batch editing", icon: "ph:pencil-simple" },
   { label: "Reading history", icon: "ph:clock-counter-clockwise" },
   { label: "Reading trackers", icon: "ph:bookmark-simple" },
   { label: "Multiple servers", icon: "ph:hard-drives" },
@@ -87,8 +88,13 @@ const syncFeatures = [
   },
   {
     title: "Server sync",
-    body: "Progress syncs back to your Komga server when you reconnect.",
+    body: "Progress syncs back to your Komga server when you reconnect, with live dashboard updates.",
     icon: "ph:arrows-clockwise",
+  },
+  {
+    title: "Multi-address failover",
+    body: "Give a server public, LAN, or Tailscale addresses with health checks and automatic failover.",
+    icon: "ph:hard-drives",
   },
   {
     title: "Cross-device",

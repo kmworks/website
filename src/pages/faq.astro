@@ -34,7 +34,7 @@ const faqs: { q: string; a: string; link?: { href: string; label: string } }[] =
   },
   {
     q: "How can KMServer support PDF and EPUB while staying lightweight?",
-    a: "PDF pages are rendered on demand by libpdfium instead of PDFBox on a JVM. The Docker image includes libpdfium; standalone installations must provide it. EPUB packages are parsed on the server, while compatible readers handle layout using the served metadata, navigation, and resources.",
+    a: "PDF pages are rendered on demand by a pure-Rust renderer built into the binary instead of PDFBox on a JVM, so no extra library is needed. EPUB packages are parsed on the server, while compatible readers handle layout using the served metadata, navigation, and resources.",
   },
   {
     q: "Does KMReader work offline?",

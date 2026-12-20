@@ -109,10 +109,6 @@ The binary serves on port 25600 and keeps its configuration and databases in `&#
 ./kmrs   # serves on http://localhost:25600
 ```
 
-:::note
-PDF support needs libpdfium at runtime. The Windows archive includes `pdfium.dll`; keep it next to `kmrs.exe` when extracting or moving the binary. On Linux, download the library for your platform (for example from [pdfium-binaries](https://github.com/bblanchon/pdfium-binaries)) and put it next to the executable, or point `KOMGA_PDFIUM_PATH` at it. Without it, CBZ, CBR, and EPUB still work, but PDF books are reported as unsupported. The Docker image already includes libpdfium.
-:::
-
 On Windows, `kmrs.exe` runs without a console window and lives in the notification area (system tray):
 
 - Left-click the tray icon, or choose **Open KMServer** from its menu, to open the web UI. The menu also has Open configuration directory, Open logs folder, Start with Windows, and Exit.
@@ -121,7 +117,7 @@ On Windows, `kmrs.exe` runs without a console window and lives in the notificati
 - A fatal startup error, such as the port already being in use, is shown in a dialog.
 - Started from a terminal, kmrs prints its startup output there and then detaches, so closing the terminal does not stop the server.
 
-  </TabItem>
+</TabItem>
   <TabItem label="Source">
 
 ```sh

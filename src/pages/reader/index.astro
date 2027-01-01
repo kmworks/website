@@ -13,7 +13,7 @@ const githubUrl = "https://github.com/kmworks/kmreader";
 const readingFeatures = [
   {
     title: "DIVINA",
-    body: "The dedicated comic reader, on every platform: single and double page, spreads, cover, fade, and page curl transitions, AI upscaling, manga translation, and panel-by-panel reading on iOS.",
+    body: "The dedicated comic reader, on every platform: single and double page, spreads, cover, fade, refresh, and page curl transitions, AI upscaling, manga translation, Apple Pencil gestures on iPad, and panel-by-panel reading on iOS.",
     icon: "ph:book-open",
   },
   {
@@ -23,7 +23,7 @@ const readingFeatures = [
   },
   {
     title: "EPUB",
-    body: "A native EPUB reader on iOS and macOS with WebView or CoreText engines, in-book search, bookmarks, footnote previews, and themes.",
+    body: "A native EPUB reader on iOS and macOS powered by CoreText: two-column spreads, MathML and vector SVG, dark-theme color adaptation, in-book search, synced bookmarks, and Look Up, Translate, and Speak.",
     icon: "ph:book",
   },
   {
@@ -57,6 +57,7 @@ const translationFeatures = [
 ];
 
 const libraryFeatures = [
+  { label: "On My Device", icon: "ph:device-mobile" },
   { label: "Keep Reading", icon: "ph:play" },
   { label: "On Deck", icon: "ph:stack" },
   { label: "Lists page", icon: "ph:list-checks" },
@@ -73,6 +74,7 @@ const libraryFeatures = [
 
 const offlineFeatures = [
   { label: "Downloads", icon: "ph:download-simple" },
+  { label: "Download filters", icon: "ph:funnel" },
   { label: "Per-series policies", icon: "ph:sliders-horizontal" },
   { label: "Background transfers", icon: "ph:arrows-clockwise" },
   { label: "Offline-first database", icon: "ph:database" },
@@ -93,7 +95,7 @@ const syncFeatures = [
   },
   {
     title: "Multi-address failover",
-    body: "Give a server public, LAN, or Tailscale addresses with health checks and automatic failover.",
+    body: "Give a server public, LAN, or Tailscale addresses with custom proxy headers, health checks, and automatic failover.",
     icon: "ph:hard-drives",
   },
   {
@@ -105,6 +107,8 @@ const syncFeatures = [
 
 const appleFeatures = [
   { label: "Spotlight", icon: "ph:magnifying-glass" },
+  { label: "Shortcuts", icon: "ph:lightning" },
+  { label: "Apple Pencil", icon: "ph:pencil-simple" },
   { label: "Widgets", icon: "ph:squares-four" },
   { label: "Live Activities", icon: "ph:timer" },
   { label: "Live Text", icon: "ph:text-aa" },
@@ -168,8 +172,8 @@ const tvosShots = [
               <h1 class="heroTitle">KMReader</h1>
               <p class="heroSub">
                 Your Komga library, the native way. A fast, offline-first comic
-                reader with on-device manga translation, built for iPhone,
-                iPad, Mac and Apple TV.
+                reader with on-device manga translation and a built-in local
+                library, built for iPhone, iPad, Mac and Apple TV.
               </p>
               <div class="ctaRow">
                 <a class="btnPrimary" href={appStoreUrl} target="_blank" rel="noopener">
@@ -180,8 +184,8 @@ const tvosShots = [
                 </a>
               </div>
               <div class="chipRow">
-                <span class="chip">iOS 17.0+</span>
-                <span class="chip">macOS 14.0+</span>
+                <span class="chip">iOS 17.5+</span>
+                <span class="chip">macOS 14.4+</span>
                 <span class="chip">tvOS 17.0+</span>
               </div>
             </div>
@@ -445,8 +449,10 @@ const tvosShots = [
       <section class="section">
         <div class="container">
           <div class="sectionCenter" style="margin-bottom: 0;">
-            <h2 class="sectionTitle">Bring your own server.</h2>
+            <h2 class="sectionTitle">Bring your own server. Or none at all.</h2>
             <p class="sectionSub">
+              On My Device imports CBZ, CBR, PDF, and EPUB files or links an
+              existing folder in place, no server required. When you want one,
               KMReader works with any Komga 1.20.0+ server, including
               KMServer, the single-binary Rust server from the same family.
               On KMServer you also get smart lists, server-side reading stats,

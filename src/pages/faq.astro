@@ -37,6 +37,11 @@ const faqs: { q: string; a: string; link?: { href: string; label: string } }[] =
     a: "PDF pages are rendered on demand by a pure-Rust renderer built into the binary instead of PDFBox on a JVM, so no extra library is needed. EPUB packages are parsed on the server, while compatible readers handle layout using the served metadata, navigation, and resources.",
   },
   {
+    q: "Do I need a Komga server to use KMReader?",
+    a: "No. On iPhone, iPad, and Mac, On My Device lets you import CBZ, CBR, PDF, and EPUB files or link an existing folder in place and read with the same native readers — no account and no server required.",
+    link: { href: "/reader/local", label: "On My Device guide" },
+  },
+  {
     q: "Does KMReader work offline?",
     a: "Yes. Downloaded books stay fully readable offline: pages, covers, metadata and progress are stored locally.",
   },
@@ -58,7 +63,12 @@ const faqs: { q: string; a: string; link?: { href: string; label: string } }[] =
   },
   {
     q: "Does KMReader work on Mac?",
-    a: "Yes. KMReader is a native macOS app (macOS 14.0 or later) with dedicated reader windows, menu bar actions, and keyboard-first controls.",
+    a: "Yes. KMReader is a native macOS app (macOS 14.4 or later) with dedicated reader windows, menu bar actions, and keyboard-first controls.",
+  },
+  {
+    q: "Is KMReader available on Android, Windows, or Linux?",
+    a: "Yes. KMReader for Android is a native Jetpack Compose app for Android phones and tablets, and kmviewer is a fast native desktop reader for local comics, PDFs, and EPUBs on macOS, Windows, and Linux. Both are available from GitHub Releases.",
+    link: { href: "/reader/#family", label: "See the KMReader family" },
   },
   {
     q: "Does KMReader work on Apple TV?",
@@ -70,7 +80,7 @@ const faqs: { q: string; a: string; link?: { href: string; label: string } }[] =
   },
   {
     q: "Is kmworks open source?",
-    a: "Yes. Every kmworks project is MIT licensed: KMServer, KMReader, and the web UI.",
+    a: "Yes. Every kmworks project is MIT licensed: KMServer, KMReader, kmviewer, and the web UI.",
   },
   {
     q: "Is kmworks affiliated with Komga?",

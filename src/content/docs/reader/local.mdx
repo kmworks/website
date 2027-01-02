@@ -1,0 +1,116 @@
+---
+title: "On My Device"
+description: "Read your own CBZ, CBR, PDF, and EPUB files on iPhone, iPad, and Mac without a server — import files or link an existing folder in place."
+sidebar:
+  order: 2
+---
+
+**On My Device** is KMReader's built-in local library on iPhone, iPad, and Mac. It needs no Komga server and no account, and it uses the same readers, dashboard, filters, collections, and read lists as a connected server.
+
+:::note
+On My Device is available on iOS and macOS. On Apple TV, KMReader connects to a Komga server.
+:::
+
+## Open On My Device
+
+- **First launch:** tap **Get Started**, then choose **On My Device** instead of adding a server.
+- **Anytime later:** open the server list — **Settings → Servers** on iPhone, or **Server** in the sidebar on iPad and Mac — and choose **On My Device**.
+
+Your Komga servers stay signed in while you use On My Device, so switching back takes one tap.
+
+## Choose how to add books
+
+KMReader supports **CBZ, CBR, ZIP, RAR, PDF, and EPUB** files. There are two ways to bring them in, and you can mix both:
+
+| Method | Best for | Where files live | Removing a book or library |
+| --- | --- | --- | --- |
+| **Import Books** (managed) | Individual downloads, books sent from Mail or Safari, a small carry-around shelf | Copied into KMReader's `LocalLibrary` folder, visible in Files and Finder and included in device backups | **Delete from Device** removes KMReader's copy |
+| **Add Folder Library** (linked) | An existing collection on disk, in iCloud Drive, or on an external drive | Stays exactly where it is — never copied, moved, modified, or deleted | **Remove from KMReader** unlinks the folder; your files stay untouched |
+
+## Import individual books
+
+1. While in On My Device, open the **Library** page and choose **⋯ → Import Books**, then select one or more files.
+2. Or send a file from Files, Mail, Safari, or Finder with **Share** or **Open In → KMReader**. If you are currently connected to a Komga server, KMReader asks before adding the file to On My Device, without switching you away from your server.
+
+Imported books are added to the built-in **On My Device** library:
+
+- Exact duplicates are detected by content hash and skipped.
+- Each imported file becomes a standalone book, unless EPUB series metadata (an EPUB 3 collection or Calibre series) groups several EPUBs into a series. ComicInfo `<Series>` is shown as metadata but does not group imported files into a series.
+- To remove an imported book later, open its context menu or detail page and choose **Delete from Device**.
+
+## Link an existing folder
+
+Linking is the fastest way to read a large collection you already organize yourself.
+
+### 1. Check the folder layout
+
+Linked folders follow the same conventions as Komga:
+
+- **Files at the top level** become standalone books.
+- **Each first-level subfolder** becomes a series, with the files inside it ordered as books.
+- **Folders nested deeper than one level** are not scanned, so keep one folder per series directly under the folder you link.
+
+```text
+Comics/
+├── A Single Story.cbz          → standalone book
+├── Oneshots/                   → set as Oneshots directory in Edit Library
+│   └── Holiday Special.pdf     → standalone book
+├── Monster/
+│   ├── Monster v01.cbz         → series "Monster", book 1
+│   └── Monster v02.cbz         → series "Monster", book 2
+└── Novels/
+    ├── Book 1.epub             → grouped by EPUB series metadata
+    └── Book 2.epub
+```
+
+KMReader reads volume and chapter numbers from ComicInfo `<Number>` or EPUB metadata first, then from common file names such as `Vol. 01`, `Ch. 4`, `#3`, `04 - Title`, or `第07巻`. Right-to-left manga opens right-to-left when ComicInfo or the EPUB spine declares it, and image-only EPUBs open in the comic reader automatically.
+
+### 2. Add the folder
+
+Choose **⋯ → Add Folder Library** on the Library page, or open **Libraries** (**Settings → Libraries** on iPhone, **Server → Libraries** on iPad and Mac) and tap **+**. Pick the folder and grant access when prompted.
+
+Each linked folder appears as its own library in the library-scope menu, so you can browse it on its own or together with everything else on the device.
+
+### 3. Tune the library (optional)
+
+In **Libraries**, long-press (iOS) or right-click (macOS) a linked library and choose **Edit Library**:
+
+- **Name** changes how the library appears in KMReader.
+- **Oneshots directory** imports every folder whose path contains this text (case-insensitive) as standalone books instead of series — the same rule Komga uses. Prefix with `/` to match only the start of a folder name, for example `/Oneshots`.
+- **ComicInfo → Import collections / Import read lists** controls whether ComicInfo tags create collections and read lists (both on by default).
+
+### 4. Keep it up to date
+
+KMReader rescans linked folders when you open On My Device and when the app returns to the foreground, and you can rescan at any time with **⋯ → Rescan Library** or a library's **Rescan Library** action.
+
+Because KMReader identifies books by their content rather than their path, renaming or moving a file keeps its reading progress and list membership. Files stored in iCloud Drive that are not currently downloaded keep their place in the library.
+
+## Organize with collections and read lists
+
+On My Device is a full library, not a flat file list:
+
+- **Automatic lists from ComicInfo:** `<SeriesGroup>` and `<Collections>` become collections; `<AlternateSeries>`, `<StoryArc>`, and `<ReadLists>` become read lists, ordered by `<AlternateNumber>` or `<StoryArcNumber>` when present.
+- **Manual lists:** create collections and read lists from the **Lists** page, add books or series from their context menus or batch selection, and drag to reorder ordered lists.
+- **Continue reading:** use **Start Reading** or **Resume Reading** on a series or ordered read list to move from one book straight into the next.
+
+## Reading, progress, and storage
+
+Everything opens in the same native readers used with a server: DIVINA for comics (including spreads, Webtoon, Panel Mode on iOS, and manga translation), CoreText EPUB, and PDF.
+
+Reading progress, EPUB bookmarks, and reading stats are stored locally on that device. Derived files such as extracted EPUB resources and rendered PDF pages live in KMReader's private storage and are rebuilt on demand, so clearing caches never removes your books.
+
+To unlink a folder, open **Libraries**, open the library's context menu, and choose **Remove from KMReader**. This removes the library's entries, reading progress, and bookmarks from KMReader; every file in the folder stays where it is.
+
+## Pair with a protected server
+
+On My Device also works as a safe landing spot for private servers. If you turn on **Lock When Leaving the App** for a protected server, KMReader can switch straight to On My Device when you return or relaunch, keeping that server behind device authentication until you choose to unlock it.
+
+## What still needs a server
+
+On My Device is completely offline and self-contained, so features that depend on a Komga server are hidden while you use it:
+
+- Cross-device sync of reading progress and EPUB bookmarks
+- The **Offline** downloads tab (everything in On My Device is already on the device)
+- Smart lists, reading trackers, komf metadata fetching, and server administration
+
+If you later want sync across devices, you can point a [KMServer](/server/) or Komga server at the same folder and add it alongside On My Device.

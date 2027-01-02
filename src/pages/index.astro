@@ -32,7 +32,7 @@ const serverFeatures = [
 
 <BaseLayout
   title="Native Komga Clients & Compatible Server"
-  description="kmworks is an open-source reading ecosystem: KMReader, a native Apple client, and KMServer, a full-featured Komga drop-in replacement in Rust with additional capabilities and a small memory footprint."
+  description="kmworks is an open-source reading ecosystem: KMReader for Apple and Android, kmviewer for local desktop reading, and KMServer, a full-featured Komga drop-in replacement in Rust with additional capabilities and a small memory footprint."
 >
   <div class="flex flex-col min-h-screen km-landing">
     <Header />
@@ -43,12 +43,12 @@ const serverFeatures = [
         <div class="container">
           <div class="heroInner">
             <div>
-              <h1 class="heroTitle">Your Komga library, native on every Apple device.</h1>
+              <h1 class="heroTitle">Your comics and ebooks, native everywhere.</h1>
               <p class="heroSub">
                 An open-source ecosystem for your comics, manga, and ebooks:
-                KMReader, a native Apple client, and KMServer, a
-                full-featured Komga drop-in replacement in Rust with a small
-                memory footprint.
+                KMReader for Apple and Android, kmviewer for local desktop
+                reading, and KMServer, a full-featured Komga drop-in
+                replacement in Rust with a small memory footprint.
               </p>
               <div class="ctaRow">
                 <a class="btnPrimary" href={appStoreUrl} target="_blank" rel="noopener">
@@ -138,21 +138,28 @@ const serverFeatures = [
             </figure>
             <div>
               <p class="eyebrow">KMReader</p>
-              <h2 class="sectionTitle">Your library, built for Apple.</h2>
+              <h2 class="sectionTitle">Your library, native on every screen.</h2>
               <p class="sectionSub">
-                A native app for iPhone, iPad, Mac and Apple TV: a comic and
-                manga reader with on-device translation, EPUB and PDF readers,
-                offline downloads, and progress sync across devices.
+                Native apps for iPhone, iPad, Mac, Apple TV, and Android: comic
+                and manga readers with on-device translation, EPUB and PDF
+                readers, offline downloads, and progress sync. No server? Read
+                your own files with On My Device, or open them directly on
+                desktop with kmviewer.
               </p>
               <div class="chipRow">
                 <span class="chip">iPhone</span>
                 <span class="chip">iPad</span>
                 <span class="chip">Mac</span>
                 <span class="chip">Apple TV</span>
+                <span class="chip">Android</span>
+                <span class="chip">Windows &amp; Linux</span>
               </div>
               <div class="ctaRow" style="margin-top: 1.8rem;">
                 <a class="btnGhost" href="/reader/">
                   Explore KMReader <Icon name="ph:arrow-right" class="w-4 h-4" />
+                </a>
+                <a class="btnGhost" href="https://github.com/kmworks/kmviewer/releases/latest" target="_blank" rel="noopener">
+                  kmviewer for desktop <Icon name="ph:arrow-up-right" class="w-4 h-4" />
                 </a>
               </div>
             </div>
@@ -247,7 +254,7 @@ const serverFeatures = [
               keeps working. KMReader is one client among many.
             </p>
           </div>
-          <div class="diagram" role="img" aria-label="Diagram: KMServer exposes the Komga-compatible API to the web UI, OPDS readers, KMReader, Kobo e-readers, and KOReader. KMReader runs on iPhone, iPad, Mac and Apple TV.">
+          <div class="diagram" role="img" aria-label="Diagram: KMServer exposes the Komga-compatible API to the web UI, OPDS readers, KMReader, Kobo e-readers, and KOReader. KMReader runs on iPhone, iPad, Mac, Apple TV and Android.">
             <div class="eco">
               <div class="ecoBox ecoRoot">KMServer</div>
               <div class="ecoLine"></div>
@@ -271,6 +278,7 @@ const serverFeatures = [
                     <span class="ecoChip">iPad</span>
                     <span class="ecoChip">Mac</span>
                     <span class="ecoChip">Apple TV</span>
+                    <span class="ecoChip">Android</span>
                   </div>
                 </div>
                 <div class="ecoCol">
@@ -300,8 +308,8 @@ const serverFeatures = [
               </div>
               <h3 class="cardTitle">MIT licensed</h3>
               <p class="cardBody">
-                Every kmworks project is MIT licensed: KMServer, KMReader, and
-                the web UI.
+                Every kmworks project is MIT licensed: KMServer, KMReader,
+                kmviewer, and the web UI.
               </p>
             </article>
             <article class="card">
@@ -347,7 +355,8 @@ const serverFeatures = [
             </a>
           </div>
           <div class="finalMeta">
-            <span>KMReader for iPhone, iPad, Mac and Apple TV</span>
+            <span>KMReader for iPhone, iPad, Mac, Apple TV and Android</span>
+            <span>kmviewer for macOS, Windows and Linux</span>
             <span>KMServer for Linux, macOS and Windows</span>
           </div>
         </div>
@@ -382,5 +391,9 @@ const serverFeatures = [
     gap: 0.3rem;
     font-size: 0.88rem;
     color: var(--km-text-muted);
+  }
+
+  .km-landing .ecoPlat .ecoChip:last-child:nth-child(odd) {
+    grid-column: span 2;
   }
 </style>

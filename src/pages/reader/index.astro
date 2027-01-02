@@ -9,6 +9,8 @@ export const prerender = true;
 
 const appStoreUrl = "https://apps.apple.com/app/id6755198424";
 const githubUrl = "https://github.com/kmworks/kmreader";
+const androidReleasesUrl = "https://github.com/kmworks/kmreader-android/releases/latest";
+const kmviewerReleasesUrl = "https://github.com/kmworks/kmviewer/releases/latest";
 
 const readingFeatures = [
   {
@@ -56,8 +58,57 @@ const translationFeatures = [
   },
 ];
 
+const localFeatures = [
+  {
+    title: "Import from anywhere",
+    body: "Copy CBZ, CBR, ZIP, RAR, PDF, and EPUB files from Files, the Share Sheet, or Open In. Imported originals stay visible in Files and Finder and included in device backups.",
+    icon: "ph:file-arrow-down",
+  },
+  {
+    title: "Link a folder in place",
+    body: "Point KMReader at a folder on disk, in iCloud Drive, or on an external drive. Books are indexed where they live — never copied, moved, modified, or deleted.",
+    icon: "ph:folder-open",
+  },
+  {
+    title: "Organized automatically",
+    body: "Subfolders become series, loose files become standalone books, ComicInfo tags build collections and ordered read lists, and an optional Oneshots directory matches Komga.",
+    icon: "ph:books",
+  },
+  {
+    title: "Same readers, zero server",
+    body: "Read with DIVINA, Panel Mode, manga translation, CoreText EPUB, and PDF. Progress, bookmarks, and lists stay on your device, right beside your Komga servers.",
+    icon: "ph:device-mobile",
+  },
+];
+
+const familyApps = [
+  {
+    title: "KMReader",
+    platforms: "iPhone · iPad · Mac · Apple TV",
+    body: "The native Apple app: DIVINA, Webtoon, CoreText EPUB and PDF readers, on-device manga translation, Panel Mode, offline downloads, and On My Device.",
+    cta: "App Store",
+    href: appStoreUrl,
+    icon: "ph:apple-logo",
+  },
+  {
+    title: "KMReader for Android",
+    platforms: "Android phones & tablets",
+    body: "A native Jetpack Compose sibling with the same design: DIVINA, Webtoon, EPUB and PDF readers, waifu2x upscaling, on-device manga translation, downloads, and On My Device.",
+    cta: "GitHub Releases",
+    href: androidReleasesUrl,
+    icon: "ph:android-logo",
+  },
+  {
+    title: "kmviewer",
+    platforms: "macOS · Windows · Linux",
+    body: "A fast, native desktop reader for local files — CBZ, CBR, CB7, CBT, PDF, EPUB, and image folders — with no server and no library import. Currently in early preview.",
+    cta: "GitHub Releases",
+    href: kmviewerReleasesUrl,
+    icon: "ph:desktop",
+  },
+];
+
 const libraryFeatures = [
-  { label: "On My Device", icon: "ph:device-mobile" },
   { label: "Keep Reading", icon: "ph:play" },
   { label: "On Deck", icon: "ph:stack" },
   { label: "Lists page", icon: "ph:list-checks" },
@@ -158,7 +209,7 @@ const tvosShots = [
 
 <BaseLayout
   title="KMReader — Native Komga Reader for iPhone, iPad, Mac & Apple TV"
-  description="KMReader is a native Komga client for iPhone, iPad, Mac and Apple TV with on-device manga translation, DIVINA, EPUB and PDF readers, offline downloads, progress sync, and Apple platform integrations."
+  description="KMReader is a native Komga client and local comic & ebook reader for iPhone, iPad, Mac and Apple TV with on-device manga translation, DIVINA, EPUB and PDF readers, On My Device local libraries, offline downloads, and progress sync."
 >
   <div class="flex flex-col min-h-screen km-landing">
     <Header />
@@ -168,12 +219,13 @@ const tvosShots = [
         <div class="container">
           <div class="heroInner">
             <div>
-              <p class="eyebrow">Native Komga client</p>
+              <p class="eyebrow">Komga client &amp; local library</p>
               <h1 class="heroTitle">KMReader</h1>
               <p class="heroSub">
-                Your Komga library, the native way. A fast, offline-first comic
-                reader with on-device manga translation and a built-in local
-                library, built for iPhone, iPad, Mac and Apple TV.
+                Your comics and ebooks, the native way. Connect any Komga
+                server or read your own files with On My Device — with
+                on-device manga translation and offline-first storage, built
+                for iPhone, iPad, Mac and Apple TV.
               </p>
               <div class="ctaRow">
                 <a class="btnPrimary" href={appStoreUrl} target="_blank" rel="noopener">
@@ -351,6 +403,37 @@ const tvosShots = [
         </div>
       </section>
 
+      {/* On My Device */}
+      <section class="section" id="on-my-device">
+        <div class="container">
+          <div class="sectionHead">
+            <p class="eyebrow">On My Device</p>
+            <h2 class="sectionTitle">Your own files. No server required.</h2>
+            <p class="sectionSub">
+              Import comics and ebooks or link an existing folder in place,
+              then read them with the same native readers, lists, and progress
+              tracking — completely offline, on iPhone, iPad, and Mac.
+            </p>
+          </div>
+          <div class="platformGrid">
+            {localFeatures.map((f) => (
+              <article class="card">
+                <div class="cardIcon">
+                  <Icon name={f.icon} class="w-[26px] h-[26px]" />
+                </div>
+                <h3 class="cardTitle">{f.title}</h3>
+                <p class="cardBody">{f.body}</p>
+              </article>
+            ))}
+          </div>
+          <div class="ctaRow" style="margin-top: 2rem;">
+            <a class="btnGhost" href="/reader/local">
+              On My Device guide <Icon name="ph:arrow-right" class="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* Library */}
       <section class="section">
         <div class="container">
@@ -445,22 +528,53 @@ const tvosShots = [
         </div>
       </section>
 
+      {/* KMReader family */}
+      <section class="section" id="family">
+        <div class="container">
+          <div class="sectionHead">
+            <h2 class="sectionTitle">Beyond Apple.</h2>
+            <p class="sectionSub">
+              The KMReader family also covers Android phones and tablets, plus
+              fast local desktop reading on macOS, Windows, and Linux.
+            </p>
+          </div>
+          <div class="cardGrid">
+            {familyApps.map((app) => (
+              <article class="card familyCard">
+                <div class="cardIcon">
+                  <Icon name={app.icon} class="w-[26px] h-[26px]" />
+                </div>
+                <h3 class="cardTitle">{app.title}</h3>
+                <p class="familyPlat">{app.platforms}</p>
+                <p class="cardBody">{app.body}</p>
+                <a class="familyLink" href={app.href} target="_blank" rel="noopener">
+                  {app.cta} <Icon name="ph:arrow-up-right" class="w-4 h-4" />
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Your server */}
       <section class="section">
         <div class="container">
           <div class="sectionCenter" style="margin-bottom: 0;">
-            <h2 class="sectionTitle">Bring your own server. Or none at all.</h2>
+            <h2 class="sectionTitle">Bring your own server.</h2>
             <p class="sectionSub">
-              On My Device imports CBZ, CBR, PDF, and EPUB files or links an
-              existing folder in place, no server required. When you want one,
               KMReader works with any Komga 1.20.0+ server, including
               KMServer, the single-binary Rust server from the same family.
               On KMServer you also get smart lists, server-side reading stats,
               reading trackers, session management, and metadata fetching with komf.
             </p>
-            <a class="btnGhost" href="/server/" style="margin-top: 2rem;">
-              Learn about KMServer <Icon name="ph:arrow-right" class="w-4 h-4" />
-            </a>
+            <div class="ctaRow" style="margin-top: 2rem; justify-content: center;">
+              <a class="btnGhost" href="/server/">
+                Learn about KMServer <Icon name="ph:arrow-right" class="w-4 h-4" />
+              </a>
+              <a class="btnGhost" href="/reader/local">
+                Read without a server <Icon name="ph:arrow-right" class="w-4 h-4" />
+              </a>
+            </div>
           </div>
         </div>
       </section>
@@ -499,3 +613,35 @@ const tvosShots = [
     });
   });
 </script>
+
+<style>
+  .km-landing .familyCard {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .km-landing .familyPlat {
+    margin: -0.2rem 0 0.7rem;
+    font-family: var(--nb-font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    color: var(--km-text-muted);
+  }
+
+  .km-landing .familyLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-top: auto;
+    padding-top: 1.1rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--km-accent);
+    text-decoration: none;
+    width: fit-content;
+  }
+
+  .km-landing .familyLink:hover {
+    text-decoration: underline;
+  }
+</style>
